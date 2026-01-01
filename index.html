@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+body{
+    background:black;
+    overflow:hidden;
+    font-family:'Orbitron',sans-serif;
+}
+
+video{
+    position:fixed;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+    filter:brightness(0.6);
+}
+
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle,transparent,black);
+    z-index:-1;
+}
+
+.text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:#ffd700;
+    font-size:4rem;
+    text-shadow:
+        0 0 10px gold,
+        0 0 30px orange,
+        0 0 60px red;
+    animation:float 3s ease-in-out infinite,
+              glow 2s infinite alternate;
+}
+
+@keyframes float{
+    0%{transform:translate(-50%,-50%) translateY(0);}
+    50%{transform:translate(-50%,-50%) translateY(-20px);}
+    100%{transform:translate(-50%,-50%) translateY(0);}
+}
+
+@keyframes glow{
+    from{text-shadow:0 0 10px gold;}
+    to{text-shadow:0 0 40px red,0 0 80px gold;}
+}
+
+/* FIREWORKS */
+.spark{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:gold;
+    border-radius:50%;
+    animation:explode 2s linear infinite;
+}
+
+@keyframes explode{
+    0%{transform:scale(1);opacity:1;}
+    100%{transform:translate(var(--x),var(--y)) scale(0);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-fireworks-9590/1080p.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="text">
+🎆 HAPPY NEW YEAR 2026 🎆<br>
+<span style="font-size:1.5rem;">Success • Money • Power</span>
+</div>
+
+<script>
+setInterval(()=>{
+    for(let i=0;i<20;i++){
+        let s=document.createElement("div");
+        s.className="spark";
+        s.style.left=50+"%";
+        s.style.top=50+"%";
+        s.style.setProperty("--x",(Math.random()*400-200)+"px");
+        s.style.setProperty("--y",(Math.random()*400-200)+"px");
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),2000);
+    }
+},1200);
+</script>
+
+</body>
+</html>
